@@ -876,8 +876,8 @@
   </div>
 
   <script>
-    // DÁN ĐÚNG URL WEB APP MỚI CỦA CHEMTEX_OPS_API (bắt đầu bằng https://script.google.com/macros/s/.../exec) VÀO DƯỚI ĐÂY:
-    const API_URL = "DÁN_URL_MOI_CUA_BAN_VAO_DAY";
+    // API WEB APP RIÊNG CỦA CHEMTEX_OPS_MASTER (ĐÃ SỬA ĐÚNG CHỮ W HOA)
+    const API_URL = "https://script.google.com/macros/s/AKfycbw4a3tXYC401H0J10cLT1b_ZUTDmLby9CI8LMdTi5I9H4h9ej8wpsKdpcd5KWtWeFsw/exec";
     const MAX_PHOTOS = 3;
 
     let currentUser = null;
@@ -1435,9 +1435,6 @@
       errBox.classList.add("hidden");
 
       try {
-        if (!API_URL || API_URL.includes("DÁN_URL_MOI")) {
-          throw new Error("Bạn chưa dán đường dẫn Web App URL mới của Chemtex_Ops_API vào biến API_URL trong file index.html.");
-        }
         const res = await fetch(`${API_URL}?action=getAllData&email=${encodeURIComponent(email)}&pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
 
