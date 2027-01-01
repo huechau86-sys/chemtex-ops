@@ -768,9 +768,9 @@
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                   <th class="p-2.5">Mã QR</th>
                   <th class="p-2.5">Bộ phận</th>
-                  <th class="p-2.5">Nhóm hệ thống</th>
-                  <th class="p-2.5">Tên điểm kiểm tra</th>
-                  <th class="p-2.5">Vị trí</th>
+                  <th class="p-2.5">Loại báo cáo</th>
+                  <th class="p-2.5">Tên hạng mục</th>
+                  <th class="p-2.5">Nội dung QR</th>
                   <th class="p-2.5">Giá trị chuẩn</th>
                   <th class="p-2.5">Ngưỡng Min - Max</th>
                   <th class="p-2.5">Tần suất</th>
@@ -876,7 +876,7 @@
   </div>
 
   <script>
-    // API WEB APP RIÊNG CỦA CHEMTEX_OPS_MASTER (ĐÃ SỬA ĐÚNG CHỮ W HOA)
+    // API WEB APP RIÊNG CỦA CHEMTEX_OPS_MASTER
     const API_URL = "https://script.google.com/macros/s/AKfycbw4a3tXYC401H0J10cLT1b_ZUTDmLby9CI8LMdTi5I9H4h9ej8wpsKdpcd5KWtWeFsw/exec";
     const MAX_PHOTOS = 3;
 
@@ -1013,7 +1013,7 @@
 
       const checkpoints = db.Checkpoints || [];
       const plans = filterRows(db.Operation_Plan);
-      const cp = checkpoints.find(c => String(c.Checkpoint_ID || "").trim().toUpperCase() === cleanCode);
+      const cp = checkpoints.find(c => String(c.Ma_QR || c.Checkpoint_ID || "").trim().toUpperCase() === cleanCode);
 
       let matchedPlan = plans.find(p => {
         const planCodes = String(p.Checkpoint_ID || "").split(",").map(s => s.trim().toUpperCase());
@@ -1021,7 +1021,7 @@
       });
 
       if (!matchedPlan && cp) {
-        const sysName = String(cp.Nhom_He_Thong || "").toLowerCase().replace(/^\d+\.\s*/, "").trim();
+        const sysName = String(cp.Loai_Bao_Cao || cp.Nhom_He_Thong || "").toLowerCase().replace(/^\d+\.\s*/, "").trim();
         const keywords = sysName.split(/[\s&,/()-]+/).filter(w => w.length >= 3);
         const deptPlans = plans.filter(p => !cp.Bo_Phan || p.Bo_Phan === cp.Bo_Phan);
 
@@ -1048,14 +1048,15 @@
           document.getElementById("rtnVendor").value = matchedPlan.Don_Vi_Thuc_Hien;
         }
         if (hintEl) {
-          hintEl.textContent = `✓ Tự khớp: ${cp ? cp.Ten_Diem_Kiem_Tra + " → " : ""}${matchedPlan.Plan_ID} (${matchedPlan.Nhom_He_Thong})`;
+          const cpName = cp ? (cp.Ten_Hang_Muc || cp.Ten_Diem_Kiem_Tra || "") : "";
+          hintEl.textContent = `✓ Tự khớp: ${cpName ? cpName + " → " : ""}${matchedPlan.Plan_ID} (${matchedPlan.Nhom_He_Thong})`;
         }
         return true;
       }
 
       if (hintEl) {
         hintEl.textContent = cp
-          ? `Điểm ${cp.Checkpoint_ID}: ${cp.Ten_Diem_Kiem_Tra} (Vui lòng kiểm tra hạng mục kế hoạch bên trên)`
+          ? `Điểm ${cp.Ma_QR || cp.Checkpoint_ID || ""}: ${cp.Ten_Hang_Muc || cp.Ten_Diem_Kiem_Tra || ""} (Vui lòng kiểm tra hạng mục kế hoạch bên trên)`
           : "";
       }
       return false;
@@ -1679,7 +1680,11 @@
 
       const chkSel = document.getElementById("chkCheckpoint");
       const prevVal = chkSel.value;
-      chkSel.innerHTML = checkpoints.map(c => `<option value="${c.Checkpoint_ID}">${c.Checkpoint_ID} - ${c.Ten_Diem_Kiem_Tra} (${c.Bo_Phan})</option>`).join("");
+      chkSel.innerHTML = checkpoints.map(c => {
+        const id = c.Ma_QR || c.Checkpoint_ID || "";
+        const name = c.Ten_Hang_Muc || c.Ten_Diem_Kiem_Tra || "";
+        return `<option value="${id}">${id} - ${name} (${c.Bo_Phan || ""})</option>`;
+      }).join("");
       if (prevVal && [...chkSel.options].some(o => o.value === prevVal)) chkSel.value = prevVal;
       onCheckpointSelect(false);
 
@@ -1831,14 +1836,14 @@
 
       document.getElementById("checkpointsTableBody").innerHTML = checkpoints.map(c => `
         <tr>
-          <td class="p-2.5 font-mono font-bold text-blue-900">${c.Checkpoint_ID}</td>
-          <td class="p-2.5">${c.Bo_Phan}</td>
-          <td class="p-2.5">${c.Nhom_He_Thong}</td>
-          <td class="p-2.5 font-medium">${c.Ten_Diem_Kiem_Tra}</td>
-          <td class="p-2.5">${c.Vi_Tri}</td>
-          <td class="p-2.5">${c.Gia_Tri_Chuan} ${c.Don_Vi_Do || ""}</td>
-          <td class="p-2.5">${c.Nguong_Min !== "" ? `${c.Nguong_Min} - ${c.Nguong_Max}` : "-"}</td>
-          <td class="p-2.5">${c.Tan_Suat_Check}</td>
+          <td class="p-2.5 font-mono font-bold text-blue-900">${c.Ma_QR || c.Checkpoint_ID || ""}</td>
+          <td class="p-2.5">${c.Bo_Phan || ""}</td>
+          <td class="p-2.5">${c.Loai_Bao_Cao || c.Nhom_He_Thong || ""}</td>
+          <td class="p-2.5 font-medium">${c.Ten_Hang_Muc || c.Ten_Diem_Kiem_Tra || ""}</td>
+          <td class="p-2.5 font-mono text-[11px] text-slate-600">${c.Noi_Dung_QR || c.Vi_Tri || ""}</td>
+          <td class="p-2.5">${c.Gia_Tri_Chuan ? `${c.Gia_Tri_Chuan} ${c.Don_Vi_Do || ""}` : "-"}</td>
+          <td class="p-2.5">${c.Nguong_Min !== undefined && c.Nguong_Min !== "" ? `${c.Nguong_Min} - ${c.Nguong_Max}` : "-"}</td>
+          <td class="p-2.5">${c.Tan_Suat_Check || "-"}</td>
         </tr>
       `).join("");
 
@@ -2059,14 +2064,16 @@
 
     function onCheckpointSelect(resetTimer) {
       const id = document.getElementById("chkCheckpoint").value;
-      const cp = (db.Checkpoints || []).find(c => c.Checkpoint_ID === id);
+      const cp = (db.Checkpoints || []).find(c => (c.Ma_QR || c.Checkpoint_ID) === id);
       const hint = document.getElementById("chkStandardHint");
       if (resetTimer) resetChecklistSession();
       if (!cp) { hint.textContent = ""; return; }
-      if (cp.Nguong_Min !== "" && cp.Nguong_Max !== "") {
+      if (cp.Nguong_Min !== undefined && cp.Nguong_Min !== "" && cp.Nguong_Max !== undefined && cp.Nguong_Max !== "") {
         hint.textContent = `Chuẩn: ${cp.Gia_Tri_Chuan} ${cp.Don_Vi_Do || ""} (Ngưỡng cho phép: ${cp.Nguong_Min} - ${cp.Nguong_Max})`;
-      } else {
+      } else if (cp.Gia_Tri_Chuan) {
         hint.textContent = `Tiêu chuẩn: ${cp.Gia_Tri_Chuan}`;
+      } else {
+        hint.textContent = cp.Loai_Bao_Cao ? `Loại báo cáo: ${cp.Loai_Bao_Cao}` : "";
       }
       evaluateThreshold();
     }
@@ -2092,7 +2099,7 @@
 
     function evaluateThreshold() {
       const id = document.getElementById("chkCheckpoint").value;
-      const cp = (db.Checkpoints || []).find(c => c.Checkpoint_ID === id);
+      const cp = (db.Checkpoints || []).find(c => (c.Ma_QR || c.Checkpoint_ID) === id);
       const rawVal = document.getElementById("chkValue").value.trim();
       const val = parseFlexibleNumber(rawVal);
       const minVal = cp ? parseFlexibleNumber(cp.Nguong_Min) : NaN;
@@ -2114,7 +2121,7 @@
 
           alertBox.classList.remove("hidden");
           alertTitle.textContent = `🚨 CẢNH BÁO VƯỢT NGƯỠNG (${val} ${unit})!`;
-          alertDesc.textContent = `Ngưỡng cho phép của ${cp.Ten_Diem_Kiem_Tra} là ${minVal} – ${maxVal} ${unit}. Hệ thống đã khóa trạng thái Bất thường; vui lòng nhập rõ nguyên nhân & biện pháp xử lý ở ô Ghi chú bên dưới.`;
+          alertDesc.textContent = `Ngưỡng cho phép của ${cp.Ten_Hang_Muc || cp.Ten_Diem_Kiem_Tra} là ${minVal} – ${maxVal} ${unit}. Hệ thống đã khóa trạng thái Bất thường; vui lòng nhập rõ nguyên nhân & biện pháp xử lý ở ô Ghi chú bên dưới.`;
           noteLabel.innerHTML = `Ghi chú hiện trường & Hướng xử lý <span class="text-red-600 font-bold">* (Bắt buộc)</span>`;
           return;
         }
@@ -2528,7 +2535,7 @@
 
       try {
         const cpId = document.getElementById("chkCheckpoint").value;
-        const cp = (db.Checkpoints || []).find(c => c.Checkpoint_ID === cpId) || {};
+        const cp = (db.Checkpoints || []).find(c => (c.Ma_QR || c.Checkpoint_ID) === cpId) || {};
         const measuredVal = document.getElementById("chkValue").value;
 
         const row = {
