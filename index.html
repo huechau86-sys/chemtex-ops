@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#1e3a8a" />
-  <meta name="application-name" content="NguyenHue Ops" />
+  <meta name="application-name" content="Chemtex Ops" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NguyenHue Ops" />
-  <title>NguyenHue Ops</title>
-  <link rel="apple-touch-icon" href="https://ui-avatars.com/api/?name=NH&background=1e3a8a&color=ffffff&size=512&bold=true&font-size=0.45" />
-  <link rel="icon" type="image/png" href="https://ui-avatars.com/api/?name=NH&background=1e3a8a&color=ffffff&size=192&bold=true&font-size=0.45" />
+  <meta name="apple-mobile-web-app-title" content="Chemtex Ops" />
+  <title>Chemtex Ops</title>
+  <link rel="apple-touch-icon" href="https://ui-avatars.com/api/?name=CT&background=1e3a8a&color=ffffff&size=512&bold=true&font-size=0.45" />
+  <link rel="icon" type="image/png" href="https://ui-avatars.com/api/?name=CT&background=1e3a8a&color=ffffff&size=192&bold=true&font-size=0.45" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
@@ -29,9 +29,9 @@
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-900 text-white font-bold text-2xl mb-3 shadow-md">NH</div>
-        <h1 class="text-2xl font-bold text-slate-900">NguyenHue Ops</h1>
-        <p class="text-sm text-slate-500 mt-1">Nền tảng Quản lý Vận hành & Ngân sách • <span class="text-blue-700 font-medium">vanhue.id.vn</span></p>
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-900 text-white font-bold text-2xl mb-3 shadow-md">CT</div>
+        <h1 class="text-2xl font-bold text-slate-900">Chemtex Ops</h1>
+        <p class="text-sm text-slate-500 mt-1">Nền tảng Quản lý Vận hành & Ngân sách • <span class="text-blue-700 font-medium">chemtex.vanhue.id.vn</span></p>
       </div>
       <form id="loginForm" class="space-y-4">
         <div>
@@ -51,7 +51,7 @@
       </form>
       <div id="loginError" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center"></div>
       <div class="mt-6 pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
-        Kết nối trực tiếp dữ liệu thời gian thực với <strong class="text-slate-600">NguyenHue_Ops_MasterDB</strong>
+        Kết nối trực tiếp dữ liệu thời gian thực với <strong class="text-slate-600">Chemtex_Ops_Master</strong>
       </div>
     </div>
   </div>
@@ -61,10 +61,10 @@
     <header class="bg-blue-950 text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg">NH</div>
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg">CT</div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-bold text-base tracking-tight">NguyenHue Ops</span>
+              <span class="font-bold text-base tracking-tight">Chemtex Ops</span>
               <span id="roleBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-semibold">Admin</span>
             </div>
             <p class="text-[11px] text-blue-200" id="userInfoText">Đang tải thông tin...</p>
@@ -108,7 +108,7 @@
         <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">📷 Quét QR & Check ca</button>
         <button onclick="switchTab('plan')" data-tab="plan" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">📅 Kế hoạch & Định kỳ</button>
         <button onclick="switchTab('incident')" data-tab="incident" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">🛠️ Sự cố & Sửa chữa</button>
-        <button onclick="switchTab('maint_finance')" data-tab="maint_finance" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">🏗️ Quỹ Bảo trì (2%)</button>
+        <button onclick="switchTab('maint_finance')" data-tab="maint_finance" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">🏗️ Ngân sách Bảo trì</button>
         <button onclick="switchTab('checkpoints')" data-tab="checkpoints" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">📍 Danh mục Điểm QR</button>
         <button id="adminTabBtn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg shrink-0 transition">🔐 Quản trị Dự án & User</button>
       </div>
@@ -139,7 +139,7 @@
             <p id="kpiIncident" class="text-2xl font-bold text-red-600 mt-1">0</p>
           </div>
           <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <p class="text-[11px] font-medium text-slate-500 uppercase">Số dư Quỹ Bảo trì</p>
+            <p class="text-[11px] font-medium text-slate-500 uppercase">Số dư Ngân sách</p>
             <p id="kpiMaintBal" class="text-lg font-bold text-emerald-700 mt-1">0 ₫</p>
           </div>
           <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -410,7 +410,7 @@
                 </div>
                 <div>
                   <label class="font-semibold text-slate-700 block mb-1">Nhà thầu / KTV <span class="text-red-600">*</span></label>
-                  <input type="text" id="rtnVendor" required placeholder="VD: SSR" class="w-full p-2.5 rounded-lg border border-slate-300" />
+                  <input type="text" id="rtnVendor" required placeholder="VD: Nhà thầu bảo trì" class="w-full p-2.5 rounded-lg border border-slate-300" />
                 </div>
               </div>
 
@@ -422,7 +422,7 @@
 
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">Nội dung thực hiện & thông số đo</label>
-                <textarea id="rtnContent" rows="2" placeholder="VD: Kiểm tra trước bảo trì bình thường -> Sau bảo trì vệ sinh đầu báo, test chuông đèn đạt chuẩn..." class="w-full p-2.5 rounded-lg border border-slate-300"></textarea>
+                <textarea id="rtnContent" rows="2" placeholder="VD: Kiểm tra trước bảo trì bình thường -> Sau bảo trì vệ sinh, test đạt chuẩn..." class="w-full p-2.5 rounded-lg border border-slate-300"></textarea>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -679,11 +679,11 @@
         </div>
       </section>
 
-      <!-- TAB 5: QUỸ BẢO TRÌ -->
+      <!-- TAB 5: NGÂN SÁCH BẢO TRÌ -->
       <section id="tab-maint_finance" class="tab-panel hidden space-y-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-base text-slate-900">Dự toán Quỹ Bảo trì (Maintenance_Budget)</h3>
+            <h3 class="font-bold text-base text-slate-900">Dự toán Ngân sách Bảo trì (Maintenance_Budget)</h3>
             <button onclick="exportTableCsv('Maintenance_Budget')" class="px-3 py-1.5 bg-emerald-700 text-white text-xs font-semibold rounded-lg">⬇ Xuất Dự toán</button>
           </div>
           <div class="overflow-x-auto">
@@ -705,7 +705,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <h3 class="font-bold text-base text-slate-900 mb-3">Nhập Chi phí Quỹ Bảo trì</h3>
+            <h3 class="font-bold text-base text-slate-900 mb-3">Nhập Chi phí Bảo trì</h3>
             <form id="maintExpForm" class="space-y-3 text-xs">
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">Hạng mục Dự toán Bảo trì</label>
@@ -713,7 +713,7 @@
               </div>
               <div>
                 <label class="font-semibold text-slate-700 block mb-1">Nội dung chi</label>
-                <input type="text" id="mExpDesc" required placeholder="VD: Thay thế bộ ắc quy ARD thang máy" class="w-full p-2.5 rounded-lg border border-slate-300" />
+                <input type="text" id="mExpDesc" required placeholder="VD: Thay thế vật tư thiết bị" class="w-full p-2.5 rounded-lg border border-slate-300" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -722,7 +722,7 @@
                 </div>
                 <div>
                   <label class="font-semibold text-slate-700 block mb-1">Số Tờ trình / HĐ</label>
-                  <input type="text" id="mExpDoc" placeholder="VD: TTr-05/2026" class="w-full p-2.5 rounded-lg border border-slate-300" />
+                  <input type="text" id="mExpDoc" placeholder="VD: TTr-05/2027" class="w-full p-2.5 rounded-lg border border-slate-300" />
                 </div>
               </div>
               <button type="submit" class="w-full py-3 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-xl shadow">
@@ -733,7 +733,7 @@
 
           <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold text-base text-slate-900">Nhật ký Chi phí Quỹ Bảo trì (Maintenance_Expenses)</h3>
+              <h3 class="font-bold text-base text-slate-900">Nhật ký Chi phí Bảo trì (Maintenance_Expenses)</h3>
               <button onclick="exportTableCsv('Maintenance_Expenses')" class="px-3 py-1.5 bg-emerald-700 text-white text-xs font-semibold rounded-lg">⬇ Xuất Chi phí</button>
             </div>
             <div class="overflow-x-auto">
@@ -795,8 +795,8 @@
               <input type="text" id="prjId" required placeholder="Mã DA (VD: PRJ-CHEMTEX)" class="p-2 rounded border border-slate-300" />
               <input type="text" id="prjName" required placeholder="Tên Dự án" class="p-2 rounded border border-slate-300" />
               <select id="prjType" class="p-2 rounded border border-slate-300 bg-white">
-                <option value="Toa_Nha">Tòa nhà / Chung cư</option>
                 <option value="Nha_May">Nhà máy / KCN</option>
+                <option value="Toa_Nha">Tòa nhà / Chung cư</option>
                 <option value="Khach_San">Khách sạn / Resort</option>
               </select>
               <input type="text" id="prjAddress" placeholder="Địa chỉ" class="p-2 rounded border border-slate-300" />
@@ -828,7 +828,7 @@
                 <option value="Technician">Technician (Kỹ thuật viên - 3 tab)</option>
                 <option value="Staff">Staff (Vệ sinh / Bảo vệ - 2 tab)</option>
               </select>
-              <input type="text" id="usrProject" required placeholder="Mã Dự án (VD: PRJ-ASCENTIA)" class="p-2 rounded border border-slate-300" />
+              <input type="text" id="usrProject" required placeholder="Mã Dự án (VD: PRJ-CHEMTEX)" class="p-2 rounded border border-slate-300" />
               <select id="usrDept" class="p-2 rounded border border-slate-300 bg-white">
                 <option value="ALL">Tất cả bộ phận (ALL)</option>
                 <option value="Ky_Thuat">Kỹ thuật</option>
@@ -876,13 +876,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwz-qKWMyhFcVM_Gq7Tv64pzSKOmb-IaMuo1VlYpQDT0eoV-wetBVgRm2DDjEq57LaQog/exec";
+    // API WEB APP RIÊNG CỦA CHEMTEX_OPS_MASTER
+    const API_URL = "https://script.google.com/macros/s/AKfycbw4a3tXYC401H0J10cLT1b_ZUTDmLby9CI8LMdTi5I9H4h9ej8wpsKdpcd5KwtWeFsw/exec";
     const MAX_PHOTOS = 3;
-
-    // TỌA ĐỘ TÂM CHUNG CƯ THE ASCENTIA (QUẬN 7, TP.HCM) & BÁN KÍNH CHO PHÉP (MÉT)
-    const SITE_LAT = 10.721220;
-    const SITE_LNG = 106.726700;
-    const MAX_ALLOWED_DISTANCE_M = 1000;
 
     let currentUser = null;
     let currentPin = "";
@@ -917,7 +913,6 @@
     let maint12mChartInstance = null;
     let plan12mChartInstance = null;
 
-    // Hàm kiểm tra quyền chỉ xem (BQT & Partner_Admin)
     function isReadOnlyRole(user) {
       if (!user) return false;
       const role = String(user.Role || "").trim();
@@ -1412,11 +1407,12 @@
         alert("⚠️ Bạn đang mở web bằng trình duyệt của Zalo/Messenger nên camera có thể bị đen trên điện thoại Android.\n\nVui lòng bấm dấu 3 chấm (⋮) góc trên bên phải -> chọn 'Mở bằng trình duyệt' (Google Chrome) để sử dụng bình thường!");
       }
 
-      const savedEmail = localStorage.getItem("nh_ops_email");
-      const savedPin = localStorage.getItem("nh_ops_pin") || "";
+      // Khóa localStorage riêng biệt cho Chemtex
+      const savedEmail = localStorage.getItem("chemtex_ops_email");
+      const savedPin = localStorage.getItem("chemtex_ops_pin") || "";
       const urlParams = new URLSearchParams(window.location.search);
       const qrParam = parseScannedQrCode(urlParams.get("qr"));
-      if (qrParam) sessionStorage.setItem("pending_qr", qrParam);
+      if (qrParam) sessionStorage.setItem("chemtex_pending_qr", qrParam);
 
       if (savedEmail) {
         document.getElementById("loginEmail").value = savedEmail;
@@ -1450,8 +1446,8 @@
         currentUser = data.user;
         currentPin = pin;
         db = data.tables || {};
-        localStorage.setItem("nh_ops_email", email);
-        localStorage.setItem("nh_ops_pin", pin);
+        localStorage.setItem("chemtex_ops_email", email);
+        localStorage.setItem("chemtex_ops_pin", pin);
 
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("appScreen").classList.remove("hidden");
@@ -1465,9 +1461,9 @@
           resetRoutineSession();
         }
 
-        const pendingQr = sessionStorage.getItem("pending_qr");
+        const pendingQr = sessionStorage.getItem("chemtex_pending_qr");
         if (pendingQr) {
-          sessionStorage.removeItem("pending_qr");
+          sessionStorage.removeItem("chemtex_pending_qr");
           switchTab("checklist");
           const sel = document.getElementById("chkCheckpoint");
           if ([...sel.options].some(o => o.value === pendingQr)) {
@@ -1492,13 +1488,12 @@
     }
 
     function logout() {
-      localStorage.removeItem("nh_ops_email");
-      localStorage.removeItem("nh_ops_pin");
+      localStorage.removeItem("chemtex_ops_email");
+      localStorage.removeItem("chemtex_ops_pin");
       currentPin = "";
       location.reload();
     }
 
-    // ĐÃ CẬP NHẬT: Hỗ trợ cả BQT và Partner_Admin xem đầy đủ 4 bộ phận & 6 tab (chỉ xem)
     function setupUserInterface() {
       document.getElementById("roleBadge").textContent = currentUser.Role;
       document.getElementById("userInfoText").textContent = `${currentUser.Ho_Ten} (${currentUser.Email})`;
@@ -1675,7 +1670,8 @@
       const openInc = incidents.filter(i => i.Trang_Thai !== "Hoàn tất").length;
       document.getElementById("kpiIncident").textContent = openInc;
 
-      const maintTotal = 2246078824;
+      // Tính động hoàn toàn từ sheet Maintenance_Budget của Chemtex_Ops_Master
+      const maintTotal = maintBudgets.reduce((s, r) => s + Number(r.So_Tien_Du_Toan || 0), 0);
       const maintSpent = maintExps.filter(e => e.Trang_Thai_Duyet === "Đã duyệt").reduce((s, r) => s + Number(r.So_Tien_Thuc_Te || 0), 0);
 
       document.getElementById("kpiMaintBal").textContent = formatVND(maintTotal - maintSpent);
@@ -1894,14 +1890,13 @@
 
       const maintBudgets = filterRows(db.Maintenance_Budget);
       const budgetMap = {};
-      const fundEst = {
-        dinh_ky: 444709364,   // 1. Bảo trì định kỳ (19,80%)
-        sua_chua: 648445000,  // 2. Sửa chữa & thay thế dự kiến (28,87%)
-        du_phong: 1152924460  // 3. Phát sinh dự phòng rủi ro (51,33%)
-      };
+      // Tính động hoàn toàn 3 nguồn quỹ từ bảng Maintenance_Budget
+      const fundEst = { dinh_ky: 0, sua_chua: 0, du_phong: 0 };
       const fundSpent = { dinh_ky: 0, sua_chua: 0, du_phong: 0 };
       maintBudgets.forEach(b => {
-        budgetMap[b.Budget_ID] = classifyMaintFund(b);
+        const key = classifyMaintFund(b);
+        budgetMap[b.Budget_ID] = key;
+        fundEst[key] += Number(b.So_Tien_Du_Toan || 0);
       });
       const fundMonthly = { dinh_ky: Array(12).fill(0), sua_chua: Array(12).fill(0), du_phong: Array(12).fill(0) };
       (maintExps || []).forEach(e => {
@@ -2138,28 +2133,9 @@
       onManualStatusChange();
     }
 
-    function getDistanceMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371e3;
-      const p1 = lat1 * Math.PI / 180;
-      const p2 = lat2 * Math.PI / 180;
-      const dp = (lat2 - lat1) * Math.PI / 180;
-      const dl = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dp / 2) * Math.sin(dp / 2) +
-                Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
     function isValidGps(val) {
       const match = (val || "").trim().match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
-      if (!match) return false;
-      if (getActiveProjectId() === "PRJ-ASCENTIA") {
-        const dist = getDistanceMeters(parseFloat(match[1]), parseFloat(match[2]), SITE_LAT, SITE_LNG);
-        if (dist > MAX_ALLOWED_DISTANCE_M) {
-          alert(`🚨 Cảnh báo vị trí: Bạn đang cách The Ascentia ${Math.round(dist)}m (vượt giới hạn ${MAX_ALLOWED_DISTANCE_M}m). Không thể gửi phiếu từ xa!`);
-          return false;
-        }
-      }
-      return true;
+      return !!match;
     }
 
     function getGpsLocation(targetInputId) {
@@ -2514,7 +2490,7 @@
 
     function getActiveProjectId() {
       if (selectedProject !== "ALL") return selectedProject;
-      return (db.Projects && db.Projects[0]) ? db.Projects[0].Project_ID : "PRJ-ASCENTIA";
+      return (db.Projects && db.Projects[0]) ? db.Projects[0].Project_ID : "PRJ-CHEMTEX";
     }
 
     document.getElementById("checklistForm").addEventListener("submit", async (e) => {
@@ -2763,7 +2739,7 @@
           Ngay_Phat_Hien: today,
           Gio_Bat_Dau: startStr,
           Gio_Ket_Thuc: endStr,
-          Nguon_Phat_Hien: `Web App vanhue.id.vn (GPS: ${gpsVal})`,
+          Nguon_Phat_Hien: `Web App chemtex.vanhue.id.vn (GPS: ${gpsVal})`,
           Mo_Ta_Su_Co: `[${startStr.slice(11)} → ${endStr.slice(11)} | ${incCapturedPhotos.length} ảnh${incRecordedVideoDataUrl ? " + 1 video" : ""}] ` + document.getElementById("incDesc").value,
           Nguyen_Nhan: causeVal,
           Bien_Phap_Xu_Ly: document.getElementById("incAction").value,
@@ -2898,10 +2874,9 @@
       const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `NguyenHueOps_${tableName}_${formatVNDateOnly(new Date())}.csv`;
+      link.download = `ChemtexOps_${tableName}_${formatVNDateOnly(new Date())}.csv`;
       link.click();
     }
   </script>
 </body>
 </html>
-
