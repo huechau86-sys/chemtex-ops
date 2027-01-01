@@ -41,7 +41,7 @@
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Mã PIN đăng nhập</label>
-          <input type="password" id="loginPin" inputmode="numeric" maxlength="6" required placeholder="Nhập mã PIN (vd: 0038)"
+          <input type="password" id="loginPin" inputmode="numeric" maxlength="6" required placeholder="Nhập mã PIN (vd: 2426)"
             class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-800 focus:border-blue-800 outline-none text-sm tracking-widest font-mono" />
         </div>
         <button type="submit" id="loginBtn"
@@ -876,8 +876,8 @@
   </div>
 
   <script>
-    // API WEB APP RIÊNG CỦA CHEMTEX_OPS_MASTER
-    const API_URL = "https://script.google.com/macros/s/AKfycbw4a3tXYC401H0J10cLT1b_ZUTDmLby9CI8LMdTi5I9H4h9ej8wpsKdpcd5KwtWeFsw/exec";
+    // DÁN ĐÚNG URL WEB APP MỚI CỦA CHEMTEX_OPS_API (bắt đầu bằng https://script.google.com/macros/s/.../exec) VÀO DƯỚI ĐÂY:
+    const API_URL = "DÁN_URL_MOI_CUA_BAN_VAO_DAY";
     const MAX_PHOTOS = 3;
 
     let currentUser = null;
@@ -1407,7 +1407,6 @@
         alert("⚠️ Bạn đang mở web bằng trình duyệt của Zalo/Messenger nên camera có thể bị đen trên điện thoại Android.\n\nVui lòng bấm dấu 3 chấm (⋮) góc trên bên phải -> chọn 'Mở bằng trình duyệt' (Google Chrome) để sử dụng bình thường!");
       }
 
-      // Khóa localStorage riêng biệt cho Chemtex
       const savedEmail = localStorage.getItem("chemtex_ops_email");
       const savedPin = localStorage.getItem("chemtex_ops_pin") || "";
       const urlParams = new URLSearchParams(window.location.search);
@@ -1436,6 +1435,9 @@
       errBox.classList.add("hidden");
 
       try {
+        if (!API_URL || API_URL.includes("DÁN_URL_MOI")) {
+          throw new Error("Bạn chưa dán đường dẫn Web App URL mới của Chemtex_Ops_API vào biến API_URL trong file index.html.");
+        }
         const res = await fetch(`${API_URL}?action=getAllData&email=${encodeURIComponent(email)}&pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
 
@@ -1670,7 +1672,6 @@
       const openInc = incidents.filter(i => i.Trang_Thai !== "Hoàn tất").length;
       document.getElementById("kpiIncident").textContent = openInc;
 
-      // Tính động hoàn toàn từ sheet Maintenance_Budget của Chemtex_Ops_Master
       const maintTotal = maintBudgets.reduce((s, r) => s + Number(r.So_Tien_Du_Toan || 0), 0);
       const maintSpent = maintExps.filter(e => e.Trang_Thai_Duyet === "Đã duyệt").reduce((s, r) => s + Number(r.So_Tien_Thuc_Te || 0), 0);
 
@@ -1890,7 +1891,6 @@
 
       const maintBudgets = filterRows(db.Maintenance_Budget);
       const budgetMap = {};
-      // Tính động hoàn toàn 3 nguồn quỹ từ bảng Maintenance_Budget
       const fundEst = { dinh_ky: 0, sua_chua: 0, du_phong: 0 };
       const fundSpent = { dinh_ky: 0, sua_chua: 0, du_phong: 0 };
       maintBudgets.forEach(b => {
